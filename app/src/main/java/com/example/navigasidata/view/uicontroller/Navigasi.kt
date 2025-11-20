@@ -8,8 +8,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.navigasi.view.FormIsian
-import com.example.navigasi.view.TampilData
+import com.example.navigasidata.view.FormIsian
+import com.example.navigasidata.view.TampilData
 
 enum class Navigasi {
     Formulirku,
