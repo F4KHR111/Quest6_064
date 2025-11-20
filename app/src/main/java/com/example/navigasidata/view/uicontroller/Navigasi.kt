@@ -5,13 +5,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.navigasidata.model.DataJK.JenisK
 import com.example.navigasidata.view.FormIsian
-import com.example.navigasidata.view.TampilData
+import com.example.navigasidata.view.TampilSiswa
 import com.example.navigasidata.viewmodel.SiswaViewModel
 
 enum class Navigasi {
@@ -35,16 +37,18 @@ fun SiswaApp(
 
             modifier = Modifier.padding(isiRuang)){
             composable(route = Navigasi.Formulirku.name){
+                val konteks = LocalContext.current
                 FormIsian (
-                    //pilihanJK = JenisK.map { id -> konteks.resources.getString}
-                    OnSubmitBtnClick = {
+                    pilihanJK = JenisK.map { id -> konteks.resources.getString(id)},
+                    onSubmitButtonClicked = {
                         navController.navigate(route = Navigasi.Detail.name)
                     }
                 )
             }
             composable(route = Navigasi.Detail.name){
-                TampilData(
-                    onBackClick = {
+                TampilSiswa(
+                    statusUiSiswa = uiState.value,
+                    onBackButtonClicked = {
                         cancelAndBackToFormulirku(navController)
                     }
                 )
