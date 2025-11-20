@@ -30,8 +30,11 @@ import com.example.navigasidata.R
 
 @Composable
 fun FormIsian(
-    jenisK: List<String> = listOf("Laki Laki", "Perempuan"),
-    OnSubmitBtnClick: () -> Unit
+    //edit1 : parameter pilihanJK dan onSubmitButtonClicked
+    pilihanJK: List<String>,
+    onSubmitButtonClicked: (MutableList<String>) -> Unit,
+    modifier: Modifier = Modifier
+
 ) {
     Scaffold(
         modifier = Modifier,
