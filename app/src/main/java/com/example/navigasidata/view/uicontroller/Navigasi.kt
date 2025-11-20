@@ -41,7 +41,8 @@ fun SiswaApp(
                 FormIsian (
                     pilihanJK = JenisK.map { id -> konteks.resources.getString(id)},
                     onSubmitButtonClicked = {
-                        navController.navigate(route = Navigasi.Detail.name)
+                        viewModel.setSiswa(it)
+                        navController.navigate(Navigasi.Detail.name)
                     }
                 )
             }
