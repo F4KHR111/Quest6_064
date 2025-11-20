@@ -3,7 +3,7 @@
     <string name="submit">Submit</string>
     <string name="back">Back</string>
     <string name="nama_lengkap">NAMA LENGKAP</string>
-    <string name="jenis_kelamin">JENIS KELAMIN</string>
+    <string name="gender">JENIS KELAMIN</string>
     <string name="laki_laki">Laki Laki</string>
     <string name="perempuan">Perempuan</string>
     <string name="alamat">ALAMAT</string>
