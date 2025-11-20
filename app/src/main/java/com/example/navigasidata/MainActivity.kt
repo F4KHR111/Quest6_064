@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             NavigasiDataTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = "SiswaApp",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
