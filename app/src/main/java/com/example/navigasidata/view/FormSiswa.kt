@@ -19,6 +19,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,16 +30,21 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.navigasidata.R
-@file:OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 
 @Composable
 fun FormIsian(
-    //edit1 : parameter pilihanJK dan onSubmitButtonClicked
+    //edit 1 : parameter pilihanJK dan onSubmitButtonClicked
     pilihanJK: List<String>,
     onSubmitButtonClicked: (MutableList<String>) -> Unit,
     modifier: Modifier = Modifier
+){
+    //edit 2 : tambahkan 4 variable dibawah ini
+    var txtNama by rememberSaveable {mutableStateOf("")}
+    var txtAlamat by rememberSaveable {mutableStateOf("")}
+    var gender by rememberSaveable {mutableStateOf("")}
+    var listData: MutableList<String> = mutableListOf(txtNama, txtAlamat, gender)
 
-) {
     Scaffold(
         modifier = Modifier,
         {
@@ -99,7 +108,7 @@ fun FormIsian(
             Spacer(modifier = Modifier.height(30.dp))
             Button(
                 modifier = Modifier.fillMaxWidth(1f),
-                onClick = OnSubmitBtnClick
+                onClick = OnSubmitButtonClicked
             ){
                 Text(stringResource(id = R.string.submit))
             }
